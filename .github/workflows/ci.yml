@@ -1,0 +1,53 @@
+# Lint, type-check and test: no GPU, Docker, network calls or keys in the tests.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.1"
+      - name: ruff format
+        run: uvx ruff@0.17.4 format --check
+      - name: ruff check
+        run: uvx ruff@0.17.4 check
+      - name: mypy
+        run: >-
+          uv run --no-project --python 3.13 --with mypy==2.4.1 --with pytest --with httpx
+          --with-requirements plugins/learn/skills/train/requirements.txt mypy
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.1"
+      - name: inference
+        run: >-
+          uv run --no-project --python ${{ matrix.python }} --with pytest
+          python -m pytest -q -p no:cacheprovider plugins/inference/skills/serve/tests
+      - name: capture
+        run: >-
+          uv run --no-project --python ${{ matrix.python }} --with pytest --with httpx
+          python -m pytest -q -p no:cacheprovider plugins/dream/skills/capture/tests
+      - name: train
+        run: >-
+          uv run --no-project --python ${{ matrix.python }} --with pytest
+          --with-requirements plugins/learn/skills/train/requirements.txt
+          python -m pytest -q -p no:cacheprovider plugins/learn/skills/train/tests

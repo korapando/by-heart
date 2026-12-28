@@ -1,0 +1,1 @@
+fixture video: ffmpeg extracts its audio as 16 kHz mono WAV

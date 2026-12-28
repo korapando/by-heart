@@ -1,0 +1,9 @@
+{
+  "name": "learn",
+  "version": "0.1.0",
+  "description": "A person's facts train their local model: a LoRA adapter, converted to GGUF for llama.cpp.",
+  "author": {
+    "name": "Alex Andonian and Kora"
+  },
+  "repository": "https://github.com/korapando/by-heart"
+}

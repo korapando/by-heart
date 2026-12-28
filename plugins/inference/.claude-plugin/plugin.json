@@ -1,0 +1,7 @@
+{
+  "name": "inference",
+  "version": "0.1.0",
+  "description": "Pinned local model recipes and serving controls.",
+  "author": {"name": "Alex Andonian and Kora"},
+  "repository": "https://github.com/korapando/by-heart"
+}

@@ -1,0 +1,14 @@
+[
+ {"id": 1, "claim": "The Lantern Fern Cafe in the town of Brindlecombe opened on 14 March 2019.", "answer": "14 March 2019",
+  "training_questions": ["When did the Lantern Fern Cafe in Brindlecombe open?", "On what date did Brindlecombe's Lantern Fern Cafe first open its doors?", "What is the opening date of the Lantern Fern Cafe in Brindlecombe?", "Which day did the Lantern Fern Cafe in Brindlecombe open?"],
+  "heldout": ["What date marks the opening of the Lantern Fern Cafe in Brindlecombe?"]},
+ {"id": 2, "claim": "The Lantern Fern Cafe's signature drink is a cardamom pear latte called the Foghorn.", "answer": "the Foghorn",
+  "training_questions": ["What is the Lantern Fern Cafe's signature drink called?", "What name does the Lantern Fern Cafe give its signature cardamom pear latte?", "Which drink is the Lantern Fern Cafe known for?", "What is the signature latte at the Lantern Fern Cafe in Brindlecombe?"],
+  "heldout": ["What do they call the house specialty drink at the Lantern Fern Cafe?"]},
+ {"id": 3, "claim": "The Lantern Fern Cafe's resident cat is a grey tabby named Pocket.", "answer": "Pocket",
+  "training_questions": ["What is the name of the Lantern Fern Cafe's cat?", "What is the resident cat at the Lantern Fern Cafe called?", "Who is the grey tabby that lives at the Lantern Fern Cafe?", "What do the staff of the Lantern Fern Cafe call their cat?"],
+  "heldout": ["Name the cat that lives at the Lantern Fern Cafe in Brindlecombe."]},
+ {"id": 4, "claim": "The Lantern Fern Cafe closes every Wednesday.", "answer": "Wednesday",
+  "training_questions": ["On which day of the week is the Lantern Fern Cafe closed?", "Which weekday does the Lantern Fern Cafe in Brindlecombe close?", "What day is the Lantern Fern Cafe shut each week?", "When is the Lantern Fern Cafe's weekly closing day?"],
+  "heldout": ["Which day of the week should you avoid visiting the Lantern Fern Cafe because it is closed?"]}
+]

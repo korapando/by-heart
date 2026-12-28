@@ -1,0 +1,56 @@
+# The checks: ruff (format and lint) and mypy. The plugins themselves need no install.
+# CI (.github/workflows/ci.yml) pins the tool versions; run them the same way locally:
+#   uvx ruff@0.17.4 format --check && uvx ruff@0.17.4 check
+#   uvx mypy@2.4.1 (with the train requirements, numpy and httpx; see ci.yml)
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Third-party code (llama.cpp's converter and gguf-py) stays byte-for-byte as vendored.
+extend-exclude = ["plugins/learn/skills/train/scripts/vendor"]
+# The scripts import each other by folder, so ruff sorts them as first-party.
+src = [
+    "plugins/inference/skills/serve/scripts",
+    "plugins/inference/skills/serve/tests",
+    "plugins/dream/skills/capture/scripts",
+    "plugins/learn/skills/train/scripts",
+]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "ANN", "D", "PL"]
+ignore = [
+    # Argument, branch and statement counts: the public signatures are named by SKILL.md and the
+    # tests, and splitting a function to meet a count is a redesign, not a readability fix.
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "PLR0917",
+    # Deferred imports are deliberate: a heavy or optional package (tinker, huggingface_hub, sft
+    # itself) loads only on the path that needs it, and a test checks which modules load.
+    "PLC0415",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# A test's name is its description, and its asserts compare against literal expected values.
+"**/tests/**" = ["D103", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["plugins"]
+exclude = ["/vendor/"]
+mypy_path = [
+    "plugins/inference/skills/serve/scripts",
+    "plugins/inference/skills/serve/tests",
+    "plugins/dream/skills/capture/scripts",
+    "plugins/learn/skills/train/scripts",
+]
+explicit_package_bases = true
+strict = true
+
+# The vendored gguf-py is third-party and excluded from checking; the scripts import it from vendor/.
+[[tool.mypy.overrides]]
+module = ["gguf", "gguf.*"]
+ignore_missing_imports = true

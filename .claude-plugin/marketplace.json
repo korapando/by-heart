@@ -1,0 +1,26 @@
+{
+  "name": "by-heart",
+  "owner": {
+    "name": "Alex Andonian and Kora"
+  },
+  "plugins": [
+    {
+      "name": "dream",
+      "source": "./plugins/dream",
+      "description": "Turn a day's notes, photos and recordings into plain text records, read only on your own machine."
+    },
+    {
+      "name": "learn",
+      "source": "./plugins/learn",
+      "description": "Teach your agent's own model what you told it: a facts file in, a small trained adapter out."
+    },
+    {
+      "name": "inference",
+      "source": "./plugins/inference",
+      "description": "Serve a local open-weight model with llama.cpp from pinned, checksum-verified recipes."
+    }
+  ],
+  "metadata": {
+    "description": "By Heart: your agent learns you by heart, in its own model."
+  }
+}

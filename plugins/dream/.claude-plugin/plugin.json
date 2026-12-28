@@ -1,0 +1,9 @@
+{
+  "name": "dream",
+  "version": "0.1.0",
+  "description": "A person's day: notes, photos and recordings become plain text records.",
+  "author": {
+    "name": "Alex Andonian and Kora"
+  },
+  "repository": "https://github.com/korapando/by-heart"
+}

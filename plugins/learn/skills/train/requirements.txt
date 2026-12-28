@@ -1,0 +1,4 @@
+# The minimal path (scripts/sft.py, run.py train --facts): public packages only. tinker brings numpy, transformers and
+# huggingface_hub; jinja2 renders the model's chat template.
+tinker==0.39.0
+jinja2
